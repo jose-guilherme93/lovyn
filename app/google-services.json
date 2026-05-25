@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1015016386119",
+    "project_id": "com-example-lovyn-a991c",
+    "storage_bucket": "com-example-lovyn-a991c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1015016386119:android:c16fd063200f8cdfc0cb62",
+        "android_client_info": {
+          "package_name": "com.example.lovyn"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB48BEB2hpQSEssG21ARKiNcLkPXIKBrqc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

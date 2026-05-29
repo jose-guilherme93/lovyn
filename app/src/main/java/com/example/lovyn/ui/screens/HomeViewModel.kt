@@ -9,6 +9,7 @@ import com.example.lovyn.data.repository.RepositoryProvider
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 
 class HomeViewModel(application: Application) : AndroidViewModel(application) {
@@ -21,6 +22,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val _anniversaryDate = MutableStateFlow(0L)
     val anniversaryDate: StateFlow<Long> = _anniversaryDate
 
+    private val _meetingDate = MutableStateFlow(0L)
+    val meetingDate: StateFlow<Long> = _meetingDate
+
     init {
         startObservingPartner("partner")
         observeSettings()
@@ -31,7 +35,30 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             settingsDao.getSettings().collectLatest { settings ->
                 settings?.let {
                     _anniversaryDate.value = it.anniversaryDate
+                    _meetingDate.value = it.meetingDate
+                    // Tenta buscar status do parceiro via rede
+                    val ip = it.partnerAddress.ifBlank { it.partnerIp }
+                    if (ip.isNotBlank()) {
+                        fetchPartnerInfo(ip)
+                    }
                 }
+            }
+        }
+    }
+
+    private fun fetchPartnerInfo(ip: String) {
+        viewModelScope.launch {
+            userRepository.fetchPartnerStatus(ip)
+        }
+    }
+
+    fun sendSaudade() {
+        viewModelScope.launch {
+            val settings = settingsDao.getSettings().firstOrNull()
+            val ip = settings?.let { s -> s.partnerAddress.ifBlank { s.partnerIp } } ?: ""
+            val myName = settings?.myName ?: "Parceiro"
+            if (ip.isNotBlank()) {
+                userRepository.sendSaudade(ip, myName)
             }
         }
     }

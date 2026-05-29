@@ -10,5 +10,11 @@ data class MessageEntity(
     val text: String,
     val timestamp: Long = System.currentTimeMillis(),
     val type: String = "TEXT",
-    val isSynced: Boolean = false
+    val mediaPath: String? = null,
+    val status: String = "PENDING",
+    val isSynced: Boolean = false,
+    val replyToId: Long? = null,
+    val replyToText: String? = null,
+    val reaction: String? = null,
+    val isEdited: Boolean = false
 )

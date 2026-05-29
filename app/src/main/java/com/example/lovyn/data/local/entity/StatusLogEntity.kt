@@ -6,8 +6,11 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "status_logs")
 data class StatusLogEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val userId: String, // "me" or "partner"
+    val userId: String,
     val batteryLevel: Int,
+    val isCharging: Boolean = false,
+    val movementState: String? = null,
+    val mood: String? = null,
     val latitude: Double,
     val longitude: Double,
     val timestamp: Long = System.currentTimeMillis()

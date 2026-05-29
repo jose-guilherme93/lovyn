@@ -1,0 +1,38 @@
+# Lovyn Project Rules
+
+You are an expert Android developer working on the **Lovyn** project. Your goal is to ensure high-quality code, robust architecture, and full compatibility with Android 13 (API 33) through Android 15 (API 35).
+
+## 🏗 Architecture & Tech Stack
+- **Language:** Kotlin
+- **UI:** Jetpack Compose (Material 3)
+- **Architecture:** MVVM + Repository Pattern
+- **Networking:** Ktor
+- **Database:** Room
+- **Background Tasks:** WorkManager & Foreground Services
+
+## 🎨 UI & Layout Rules (Android 15 Focus)
+- **Edge-to-Edge:** All screens must support edge-to-edge. Use `enableEdgeToEdge()` in Activity.
+- **Insets Handling:**
+    - Use `Modifier.statusBarsPadding()`, `Modifier.navigationBarsPadding()`, or `Modifier.systemBarsPadding()` for root containers.
+    - **Keyboard (IME):** Always use `Modifier.imePadding()` on containers with `TextField` to prevent the keyboard from overlapping inputs.
+    - **Dialogs:** For custom dialogs with inputs, set `usePlatformDefaultWidth = false` and `decorFitsSystemWindows = false` in `DialogProperties`. Apply `imePadding()` to the dialog content.
+- **Material 3:** Use M3 components and themes exclusively.
+
+## 🛠 Coding Standards
+- **Functionality First:** No feature is "done" if it has UI glitches or doesn't work on Android 15.
+- **State Management:** Use `StateFlow` in ViewModels. UI should observe state and be purely declarative.
+- **Error Handling:** Wrap I/O operations (Ktor/Room) in proper error handling.
+- **Performance:** Use `remember` and `derivedStateOf` to minimize recompositions.
+- **Previews:** Every new UI component must have a functional `@Preview`.
+
+## 🗄 Database & Persistence
+- **Safe Migrations:** **ALWAYS** implement safe migrations (using `Migration` class) when modifying Room entities. Do **NOT** rely solely on `fallbackToDestructiveMigration()` for schema updates.
+- **Version Bumping:** Increment the `version` number in the `@Database` annotation whenever a schema change is made.
+- **Data Integrity:** Verify that new columns have appropriate default values to prevent crashes on existing data.
+
+## 📱 Compatibility
+- **API Support:** Min SDK 30, Target SDK 35.
+- **Permissions:** Handle `POST_NOTIFICATIONS` and modern Media Permissions (Android 13+).
+- **Foreground Services:** Be aware of Android 14+ restrictions on Service types.
+
+When suggesting changes or new features, always verify they adhere to these rules. If you find existing code that violates these rules (especially Android 15 Insets issues), propose a fix immediately.

@@ -20,13 +20,15 @@ private val DarkColorScheme = darkColorScheme(
 
 private val LightColorScheme = lightColorScheme(
     primary = LovePink,
-    secondary = LoveLightPink,
+    secondary = LovePeach,
     tertiary = LoveBlue,
     background = LoveCream,
     surface = Color.White,
     onPrimary = Color.White,
     onSecondary = Color(0xFF5D4037),
     onTertiary = Color.White,
+    primaryContainer = LoveLightPink,
+    onPrimaryContainer = Color(0xFF880E4F)
 )
 
 @Composable

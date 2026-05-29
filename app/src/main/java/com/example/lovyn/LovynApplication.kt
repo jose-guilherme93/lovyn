@@ -11,6 +11,7 @@ class LovynApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         try {
+            // O serviço é iniciado na MainActivity para garantir o contexto e permissões
             setupStatusSync()
         } catch (e: Exception) {
             e.printStackTrace()

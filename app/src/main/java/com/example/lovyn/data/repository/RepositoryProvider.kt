@@ -19,7 +19,7 @@ object RepositoryProvider {
     fun getChatRepository(context: Context): IChatRepository {
         return chatRepo ?: synchronized(this) {
             val db = DatabaseProvider.getDatabase(context)
-            val repo = LocalChatRepository(db.messageDao(), db.settingsDao())
+            val repo = LocalChatRepository(db.messageDao(), db.settingsDao(), context.applicationContext)
             chatRepo = repo
             repo
         }

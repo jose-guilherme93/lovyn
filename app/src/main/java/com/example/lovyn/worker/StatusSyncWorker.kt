@@ -49,18 +49,34 @@ class StatusSyncWorker(appContext: Context, workerParams: WorkerParameters) :
         val oneMonthAgo = System.currentTimeMillis() - (30L * 24 * 60 * 60 * 1000)
         db.statusLogDao().deleteOldLogs(oneMonthAgo)
 
-        val pIp = settings.partnerIp
-        if (pIp.isNotBlank()) {
+        val addresses = listOfNotNull(
+            settings.partnerIp.takeIf { it.isNotBlank() },
+            settings.partnerAddress.takeIf { it.isNotBlank() }
+        ).distinct()
+
+        if (addresses.isNotEmpty()) {
             val client = HttpClient { 
                 install(ContentNegotiation) { json() }
             }
             try {
-                client.post("http://$pIp:8080/status_update") {
-                    contentType(ContentType.Application.Json)
-                    setBody(currentStatus)
+                var updateSuccess = false
+                for (address in addresses) {
+                    try {
+                        val response = client.post("http://$address:8080/status_update") {
+                            contentType(ContentType.Application.Json)
+                            setBody(currentStatus)
+                        }
+                        if (response.status == HttpStatusCode.OK) {
+                            updateSuccess = true
+                            db.settingsDao().updateLastSeen(System.currentTimeMillis())
+                            break
+                        }
+                    } catch (e: Exception) {
+                        // Tentar próximo
+                    }
                 }
+                if (!updateSuccess) return Result.retry()
             } catch (e: Exception) {
-                e.printStackTrace()
                 return Result.retry()
             } finally {
                 client.close()

@@ -15,6 +15,20 @@ class MockUserRepository : IUserRepository {
         // Mock update
     }
 
+    override suspend fun fetchPartnerStatus(ip: String): UserStatus? {
+        return UserStatus(
+            latitude = -23.5505,
+            longitude = -46.6333,
+            batteryLevel = 90,
+            movementState = "stationary",
+            mood = "😊"
+        )
+    }
+
+    override suspend fun sendSaudade(ip: String, myName: String): Boolean {
+        return true
+    }
+
     override fun observePartnerStatus(partnerId: String): Flow<UserStatus> = flow {
         var battery = 85
         while (true) {

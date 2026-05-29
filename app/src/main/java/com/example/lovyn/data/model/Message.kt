@@ -9,10 +9,20 @@ data class Message(
     val text: String = "",
     val timestamp: Long = System.currentTimeMillis(),
     val type: MessageType = MessageType.TEXT,
-    val mediaUrl: String? = null
+    val mediaUrl: String? = null,
+    val status: MessageStatus = MessageStatus.SENT,
+    val replyToId: String? = null,
+    val replyToText: String? = null,
+    val reaction: String? = null,
+    val isEdited: Boolean = false
 )
 
 @Serializable
+enum class MessageStatus {
+    PENDING, SENT, DELIVERED
+}
+
+@Serializable
 enum class MessageType {
-    TEXT, IMAGE, VIDEO, AUDIO, LOCATION
+    TEXT, IMAGE, VIDEO, AUDIO, LOCATION, STICKER
 }

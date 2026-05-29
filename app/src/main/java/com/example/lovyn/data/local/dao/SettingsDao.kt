@@ -11,4 +11,7 @@ interface SettingsDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun updateSettings(settings: SettingsEntity)
+
+    @Query("UPDATE settings SET lastPartnerSeen = :timestamp WHERE id = 1")
+    suspend fun updateLastSeen(timestamp: Long)
 }

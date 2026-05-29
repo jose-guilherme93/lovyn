@@ -8,4 +8,6 @@ interface IUserRepository {
     suspend fun getUser(userId: String): User?
     suspend fun updateStatus(userId: String, status: UserStatus)
     fun observePartnerStatus(partnerId: String): Flow<UserStatus>
+    suspend fun fetchPartnerStatus(ip: String): UserStatus?
+    suspend fun sendSaudade(ip: String, myName: String): Boolean
 }

@@ -3,12 +3,15 @@ package com.example.lovyn.data.local.entity
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "mural_posts")
-data class MuralPostEntity(
+enum class LogLevel {
+    INFO, WARN, ERROR, CHAT, MAP, LOCATION, SYSTEM
+}
+
+@Entity(tableName = "app_logs")
+data class AppLogEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val authorName: String,
-    val content: String,
     val timestamp: Long = System.currentTimeMillis(),
-    val isSynced: Boolean = false,
-    val isEdited: Boolean = false
+    val level: LogLevel,
+    val tag: String,
+    val message: String
 )

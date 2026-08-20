@@ -2,6 +2,7 @@ package com.example.lovyn.sync
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.lovyn.data.repository.RepositoryProvider
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
@@ -10,12 +11,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
-import java.io.File
 
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [30])
+@RunWith(AndroidJUnit4::class)
 class TailscaleConnectivityTest {
 
     private lateinit var application: Application

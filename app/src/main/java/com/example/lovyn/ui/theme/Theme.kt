@@ -35,7 +35,7 @@ private val LightColorScheme = lightColorScheme(
 fun LovynTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false, // Desabilitado por padrão para manter a identidade visual LovePink/LoveCream
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {

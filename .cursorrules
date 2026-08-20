@@ -2,6 +2,17 @@
 
 You are an expert Android developer working on the **Lovyn** project. Your goal is to ensure high-quality code, robust architecture, and full compatibility with Android 13 (API 33) through Android 15 (API 35).
 
+## 📜 Spec-Driven Development (SDD) & Token Optimization (MANDATORY)
+To optimize AI context tokens and prevent context drift, you must strictly adhere to this workflow:
+1. **Consult Index**: Before writing any code or analyzing the codebase, read [specs/active_specs_index.md](file:///home/joseti/StudioProjects/lovyn/specs/active_specs_index.md) and check if a spec exists for the current task.
+2. **Create / Update Spec**:
+   - If a spec does not exist, create it in the `specs/` directory using the structure defined in [specs/template.md](file:///home/joseti/StudioProjects/lovyn/specs/template.md). Register it in the index.
+   - If a spec exists, read it completely. Focus your work only on the scope defined in the spec.
+3. **Minimize Context Consumption**:
+   - **DO NOT** run recursive `grep`, `find`, or directory listings across the whole codebase.
+   - **DO** use the [specs/architecture_map.md](file:///home/joseti/StudioProjects/lovyn/specs/architecture_map.md) to locate components, databases, and dependencies.
+   - Limit file viewing strictly to the files listed in the "Affected Files" section of the active spec.
+
 ## 🏗 Architecture & Tech Stack
 - **Language:** Kotlin
 - **UI:** Jetpack Compose (Material 3)

@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 enum class LogLevel {
-    INFO, WARN, ERROR, CHAT, MAP, LOCATION, SYSTEM
+    INFO, WARN, ERROR, CHAT, MAP, LOCATION, SYSTEM, NETWORK
 }
 
 @Entity(tableName = "app_logs")

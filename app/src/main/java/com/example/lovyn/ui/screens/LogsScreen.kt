@@ -11,8 +11,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.lovyn.data.local.DatabaseProvider
-import com.example.lovyn.data.local.entity.StatusLogEntity
+import com.example.lovyn.data.repository.RepositoryProvider
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -22,13 +21,13 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 class LogsViewModel(application: Application) : AndroidViewModel(application) {
-    private val logDao = DatabaseProvider.getDatabase(application).statusLogDao()
+    private val statusLogDao = RepositoryProvider.getStatusLogDao(application)
     
-    val logs = logDao.getAllLogs().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    val logs = statusLogDao.getAllLogs().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     fun clearLogs() {
         viewModelScope.launch {
-            logDao.deleteAllLogs()
+            statusLogDao.deleteAllLogs()
         }
     }
 }

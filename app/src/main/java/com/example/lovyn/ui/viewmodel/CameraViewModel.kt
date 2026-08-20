@@ -49,14 +49,24 @@ class CameraViewModel : ViewModel() {
         onImageCaptured: (Uri) -> Unit,
         onError: (ImageCaptureException) -> Unit
     ) {
-        val outputOptions = ImageCapture.OutputFileOptions.Builder(createFile(context, "jpg")).build()
+        val file = createFile(context, "jpg")
+        
+        // Fix rotation: Get display rotation and set it to imageCapture
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            context.display?.rotation?.let { rotation ->
+                imageCapture.targetRotation = rotation
+            }
+        }
+
+        val outputOptions = ImageCapture.OutputFileOptions.Builder(file).build()
 
         imageCapture.takePicture(
             outputOptions,
             ContextCompat.getMainExecutor(context),
             object : ImageCapture.OnImageSavedCallback {
                 override fun onImageSaved(outputFileResults: ImageCapture.OutputFileResults) {
-                    outputFileResults.savedUri?.let { onImageCaptured(it) }
+                    val savedUri = outputFileResults.savedUri ?: Uri.fromFile(file)
+                    onImageCaptured(savedUri)
                 }
 
                 override fun onError(exception: ImageCaptureException) {
@@ -80,7 +90,8 @@ class CameraViewModel : ViewModel() {
             return
         }
 
-        val outputOptions = FileOutputOptions.Builder(createFile(context, "mp4")).build()
+        val file = createFile(context, "mp4")
+        val outputOptions = FileOutputOptions.Builder(file).build()
 
         recording = videoCapture.output
             .prepareRecording(context, outputOptions)
@@ -89,11 +100,14 @@ class CameraViewModel : ViewModel() {
                 when (event) {
                     is VideoRecordEvent.Start -> {
                         _isRecording.value = true
+                        com.example.lovyn.sync.LovynSyncServer.isRecordingVideo = true
                     }
                     is VideoRecordEvent.Finalize -> {
                         _isRecording.value = false
+                        com.example.lovyn.sync.LovynSyncServer.isRecordingVideo = false
                         if (!event.hasError()) {
-                            onVideoCaptured(event.outputResults.outputUri)
+                            val savedUri = event.outputResults.outputUri
+                            onVideoCaptured(if (savedUri == Uri.EMPTY) Uri.fromFile(file) else savedUri)
                         } else {
                             recording?.close()
                             recording = null
@@ -108,6 +122,14 @@ class CameraViewModel : ViewModel() {
         val sdf = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault())
         val fileName = "LOVYN_${sdf.format(Date())}.$extension"
         val storageDir = context.getExternalFilesDir(null) ?: context.filesDir
+        if (!storageDir.exists()) storageDir.mkdirs()
         return File(storageDir, fileName)
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        recording?.stop()
+        recording?.close()
+        recording = null
     }
 }

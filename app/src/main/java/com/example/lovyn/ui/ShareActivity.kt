@@ -6,6 +6,7 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -21,8 +22,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
-import com.example.lovyn.data.local.DatabaseProvider
-import com.example.lovyn.data.local.entity.FeedPostEntity
 import com.example.lovyn.data.model.Message
 import com.example.lovyn.data.repository.RepositoryProvider
 import com.example.lovyn.ui.theme.LovynTheme
@@ -59,8 +58,8 @@ class ShareActivity : ComponentActivity() {
     private fun shareToChat(text: String) {
         lifecycleScope.launch {
             val chatRepo = RepositoryProvider.getChatRepository(this@ShareActivity)
-            val settingsDao = DatabaseProvider.getDatabase(this@ShareActivity).settingsDao()
-            val settings = settingsDao.getSettings().firstOrNull()
+            val settingsRepository = RepositoryProvider.getSettingsRepository(this@ShareActivity)
+            val settings = settingsRepository.getGlobalSettings().firstOrNull()
             val myName = settings?.myName?.ifBlank { "Eu" } ?: "Eu"
             
             val message = Message(
@@ -77,17 +76,18 @@ class ShareActivity : ComponentActivity() {
 
     private fun shareToFeed(text: String) {
         lifecycleScope.launch {
-            val db = DatabaseProvider.getDatabase(this@ShareActivity)
-            val settings = db.settingsDao().getSettings().firstOrNull()
+            val settingsRepository = RepositoryProvider.getSettingsRepository(this@ShareActivity)
+            val feedPostDao = RepositoryProvider.getFeedPostDao(this@ShareActivity)
+            val settings = settingsRepository.getGlobalSettings().firstOrNull()
             val myName = settings?.myName?.ifBlank { "Eu" } ?: "Eu"
             
-            val newPost = FeedPostEntity(
+            val newPost = com.example.lovyn.data.local.entity.FeedPostEntity(
                 authorName = myName,
                 authorPhotoPath = settings?.myProfilePhotoPath,
                 content = text,
                 timestamp = System.currentTimeMillis()
             )
-            db.feedPostDao().insertPost(newPost)
+            feedPostDao.insertPost(newPost)
             Toast.makeText(this@ShareActivity, "Compartilhado no Feed", Toast.LENGTH_SHORT).show()
             finish()
         }

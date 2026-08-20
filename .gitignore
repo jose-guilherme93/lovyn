@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+*.log
+.env*
+*.apk
+*.aab
+*.hprof
+Thumbs.db

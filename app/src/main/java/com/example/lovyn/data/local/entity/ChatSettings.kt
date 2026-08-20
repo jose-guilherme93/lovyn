@@ -9,5 +9,10 @@ data class ChatSettings(
     val bubbleColor: Int,
     val partnerBubbleColor: Int = -1052689,
     val wallpaperPath: String? = null,
-    val lastUpdated: Long = System.currentTimeMillis()
+    val lastUpdated: Long = System.currentTimeMillis(),
+    val themeId: Long = 1,
+    val wallpaperDimLevel: Float = 0.3f,
+    val autoDownloadWifiOnly: Boolean = true,
+    val mediaRetentionDays: Int = 30,
+    val smartCleanupEnabled: Boolean = true
 )

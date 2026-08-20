@@ -12,10 +12,13 @@ interface AppLogDao {
     @Insert
     suspend fun insertLog(log: AppLogEntity)
 
-    @Query("SELECT * FROM app_logs ORDER BY timestamp DESC")
+    @Insert
+    suspend fun insertLogs(logs: List<AppLogEntity>)
+
+    @Query("SELECT * FROM app_logs ORDER BY timestamp DESC LIMIT 500")
     fun getAllLogs(): Flow<List<AppLogEntity>>
 
-    @Query("SELECT * FROM app_logs WHERE level = :level ORDER BY timestamp DESC")
+    @Query("SELECT * FROM app_logs WHERE level = :level ORDER BY timestamp DESC LIMIT 500")
     fun getLogsByLevel(level: LogLevel): Flow<List<AppLogEntity>>
 
     @Query("DELETE FROM app_logs")

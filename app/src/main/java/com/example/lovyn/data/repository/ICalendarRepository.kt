@@ -7,5 +7,6 @@ interface ICalendarRepository {
     fun getAllTasks(): Flow<List<CalendarTask>>
     suspend fun addTask(task: CalendarTask)
     suspend fun updateTaskStatus(uuid: String, isCompleted: Boolean)
+    suspend fun updateTask(task: CalendarTask)
     suspend fun deleteTask(uuid: String)
 }

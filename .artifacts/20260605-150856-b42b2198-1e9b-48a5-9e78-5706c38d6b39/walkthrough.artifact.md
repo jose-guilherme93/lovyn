@@ -33,3 +33,10 @@ I have implemented fixes for calendar synchronization, partner's Bluesky informa
 - **Calendar**: Tasks added on one device will now correctly propagate to the partner.
 - **Partner Profile**: The partner's Bluesky handle is now visible in their profile info card.
 - **Feed**: Photos and videos now adapt their height based on their original proportions, eliminating unwanted cropping for portrait media.
+
+### 4. Large Map Widget
+- **Feature**: The Android widget now features a top section with a map-like visualization and a bottom section with partner status.
+- **Modes**:
+    - **Apart**: Shows both partners' profile photos connected by a line, with the distance (in km or m) displayed clearly.
+    - **Together**: When within 100 meters, markers merge into a large red heart containing both photos, symbolizing the couple being together.
+- **Infrastructure**: Centralized distance calculation logic in `LocationUtils.kt` for consistency across the app and widget.

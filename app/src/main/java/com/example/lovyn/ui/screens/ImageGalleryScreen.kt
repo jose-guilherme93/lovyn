@@ -19,11 +19,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.example.lovyn.data.model.MessageType
 import androidx.compose.ui.viewinterop.AndroidView
-import android.widget.VideoView
 import android.net.Uri
-import android.widget.MediaController
 import java.io.File
 
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ImageGalleryScreen(
@@ -101,29 +100,46 @@ fun ImageGalleryScreen(
 
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     if (isVideo) {
-                        AndroidView(
-                            factory = { ctx ->
-                                VideoView(ctx).apply {
-                                    val videoUri = if (message.mediaUrl?.startsWith("/") == true) {
-                                        Uri.fromFile(File(message.mediaUrl))
-                                    } else {
-                                        // Fallback para Base64 recebido
-                                        val tempFile = File(ctx.cacheDir, "temp_video_play_${message.id}.mp4")
-                                        if (!tempFile.exists()) {
-                                            val bytes = Base64.decode(message.mediaUrl, Base64.DEFAULT)
-                                            tempFile.writeBytes(bytes)
-                                        }
-                                        Uri.fromFile(tempFile)
+                        val context = androidx.compose.ui.platform.LocalContext.current
+                        val videoUri = remember(message.mediaUrl) {
+                            if (message.mediaUrl?.startsWith("/") == true) {
+                                Uri.fromFile(File(message.mediaUrl))
+                            } else {
+                                try {
+                                    val tempFile = File(context.cacheDir, "temp_video_play_${message.id}.mp4")
+                                    if (!tempFile.exists() && message.mediaUrl != null) {
+                                        val bytes = Base64.decode(message.mediaUrl, Base64.DEFAULT)
+                                        tempFile.writeBytes(bytes)
                                     }
-                                    setVideoURI(videoUri)
-                                    val mc = MediaController(ctx)
-                                    mc.setAnchorView(this)
-                                    setMediaController(mc)
-                                    start()
+                                    Uri.fromFile(tempFile)
+                                } catch (e: Exception) {
+                                    null
                                 }
-                            },
-                            modifier = Modifier.fillMaxSize()
-                        )
+                            }
+                        }
+
+                        if (videoUri != null) {
+                            val exoPlayer = remember(videoUri) {
+                                androidx.media3.exoplayer.ExoPlayer.Builder(context).build().apply {
+                                    setMediaItem(androidx.media3.common.MediaItem.fromUri(videoUri))
+                                    prepare()
+                                    playWhenReady = true
+                                }
+                            }
+                            DisposableEffect(exoPlayer) {
+                                onDispose { exoPlayer.release() }
+                            }
+                            AndroidView(
+                                factory = {
+                                    androidx.media3.ui.PlayerView(it).apply {
+                                        player = exoPlayer
+                                    }
+                                },
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        } else {
+                            Text("Erro ao carregar vídeo", color = Color.White)
+                        }
                     } else {
                         val bitmap = remember(message.mediaUrl) {
                             try {

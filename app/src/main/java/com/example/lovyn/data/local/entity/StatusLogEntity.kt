@@ -10,8 +10,10 @@ data class StatusLogEntity(
     val batteryLevel: Int,
     val isCharging: Boolean = false,
     val movementState: String? = null,
+    val onlineStatus: String? = null,
     val mood: String? = null,
     val latitude: Double,
     val longitude: Double,
+    val arrivalTime: Long? = null,
     val timestamp: Long = System.currentTimeMillis()
 )

@@ -86,8 +86,7 @@ fun FeedThreadScreen(
                 Row(
                     modifier = Modifier
                         .padding(horizontal = 16.dp, vertical = 8.dp)
-                        .navigationBarsPadding()
-                        .imePadding(),
+                        .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime)),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TextField(
@@ -151,9 +150,10 @@ fun FeedThreadScreen(
                         formatter = formatter,
                         myName = myName,
                         onEdit = { p -> editingPost = p },
-                        onDelete = { id -> viewModel.deletePost(id); onBack() },
+                        onDelete = { id -> viewModel.deletePost(it.id); onBack() },
                         onHeart = { viewModel.toggleHeart(it.id) },
-                        onReply = { /* Stay here */ }
+                        onReply = { /* Stay here */ },
+                        onClick = { /* Stay here */ }
                     )
                     HorizontalDivider(thickness = 8.dp, color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
                 }
@@ -165,9 +165,10 @@ fun FeedThreadScreen(
                     formatter = formatter,
                     myName = myName,
                     onEdit = { p -> editingPost = p },
-                    onDelete = { id -> viewModel.deletePost(id) },
+                    onDelete = { id -> viewModel.deletePost(reply.id) },
                     onHeart = { viewModel.toggleHeart(reply.id) },
-                    onReply = { /* No nested threads for now */ }
+                    onReply = { /* No nested threads for now */ },
+                    onClick = { /* Stay here */ }
                 )
                 HorizontalDivider(thickness = 0.5.dp, color = Color.LightGray.copy(alpha = 0.5f))
             }

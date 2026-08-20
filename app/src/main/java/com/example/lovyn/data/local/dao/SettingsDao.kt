@@ -14,4 +14,28 @@ interface SettingsDao {
 
     @Query("UPDATE settings SET lastPartnerSeen = :timestamp WHERE id = 1")
     suspend fun updateLastSeen(timestamp: Long)
+
+    @Query("UPDATE settings SET lastSyncTimestamp = :timestamp WHERE id = 1")
+    suspend fun updateLastSync(timestamp: Long)
+
+    @Query("SELECT * FROM settings WHERE id = 1")
+    suspend fun getSettingsSync(): SettingsEntity?
+
+    @Query("UPDATE settings SET myCertFingerprint = :fingerprint, lastCertRotation = :timestamp WHERE id = 1")
+    suspend fun updateMyCert(fingerprint: String, timestamp: Long)
+
+    @Query("UPDATE settings SET partnerCertFingerprint = :fingerprint WHERE id = 1")
+    suspend fun updatePartnerCert(fingerprint: String)
+
+    @Query("UPDATE settings SET vpnLastConnectedAt = :timestamp WHERE id = 1")
+    suspend fun updateVpnConnectedAt(timestamp: Long)
+
+    @Query("UPDATE settings SET vpnAutoConnect = :enabled WHERE id = 1")
+    suspend fun setVpnAutoConnect(enabled: Boolean)
+
+    @Query("UPDATE settings SET linkUsedAt = :timestamp WHERE id = 1")
+    suspend fun markLinkUsed(timestamp: Long)
+
+    @Query("UPDATE settings SET linkCode = '', linkUsedAt = 0, linkGeneratedAt = 0 WHERE id = 1")
+    suspend fun resetLinkTracking()
 }

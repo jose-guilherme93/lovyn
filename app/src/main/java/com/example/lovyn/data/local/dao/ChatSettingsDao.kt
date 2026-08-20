@@ -14,4 +14,13 @@ interface ChatSettingsDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun updateChatSettings(settings: ChatSettings)
+
+    @Query("UPDATE chat_settings SET themeId = :themeId WHERE chatId = :chatId")
+    suspend fun setTheme(chatId: String, themeId: Long)
+
+    @Query("UPDATE chat_settings SET wallpaperPath = :path, wallpaperDimLevel = :dimLevel WHERE chatId = :chatId")
+    suspend fun setWallpaper(chatId: String, path: String?, dimLevel: Float)
+
+    @Query("SELECT themeId FROM chat_settings WHERE chatId = :chatId")
+    fun getActiveThemeId(chatId: String): Flow<Long?>
 }

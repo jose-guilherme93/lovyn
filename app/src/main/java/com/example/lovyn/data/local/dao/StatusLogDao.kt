@@ -20,4 +20,13 @@ interface StatusLogDao {
 
     @Query("SELECT * FROM status_logs WHERE userId = :userId ORDER BY timestamp DESC LIMIT 1")
     fun getLatestStatus(userId: String): Flow<StatusLogEntity?>
+
+    @Query("SELECT * FROM status_logs WHERE userId = :userId ORDER BY timestamp DESC")
+    fun getLogsForUser(userId: String): Flow<List<StatusLogEntity>>
+
+    @Query("SELECT * FROM status_logs WHERE userId = :userId AND timestamp >= :since ORDER BY timestamp ASC")
+    suspend fun getLogsForUserSync(userId: String, since: Long): List<StatusLogEntity>
+
+    @Query("SELECT * FROM status_logs WHERE userId = :userId AND timestamp BETWEEN :start AND :end ORDER BY timestamp ASC")
+    suspend fun getLogsInRange(userId: String, start: Long, end: Long): List<StatusLogEntity>
 }

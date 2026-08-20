@@ -15,6 +15,9 @@ interface CalendarTaskDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertTask(task: CalendarTaskEntity)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertTasks(tasks: List<CalendarTaskEntity>)
+
     @Update
     suspend fun updateTask(task: CalendarTaskEntity)
 
@@ -26,4 +29,10 @@ interface CalendarTaskDao {
 
     @Query("SELECT * FROM calendar_tasks WHERE isSynced = 0")
     suspend fun getUnsyncedTasks(): List<CalendarTaskEntity>
+
+    @Query("SELECT * FROM calendar_tasks WHERE lastUpdated > :timestamp")
+    suspend fun getTasksModifiedAfter(timestamp: Long): List<CalendarTaskEntity>
+
+    @Query("SELECT MAX(lastUpdated) FROM calendar_tasks")
+    suspend fun getMaxLastUpdated(): Long?
 }

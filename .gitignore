@@ -1,13 +1,11 @@
 *.iml
 .gradle
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
+/.idea/
+/.vscode/
+/.artifacts/
+/.specify/
+/.opencode/
 /build
 /captures
 .externalNativeBuild
@@ -19,3 +17,6 @@ local.properties
 *.aab
 *.hprof
 Thumbs.db
+
+# Large binaries
+app/libs/tsnetlib.aar

@@ -17,6 +17,3 @@ local.properties
 *.aab
 *.hprof
 Thumbs.db
-
-# Large binaries
-app/libs/tsnetlib.aar
